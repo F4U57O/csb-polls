@@ -108,7 +108,7 @@ def search(request):
 
 
     if query:
-        # <---------- Injection FLAW
+        # ----------- Injection FLAW
         sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'"
         questions = list(Question.objects.raw(sql))
         # -------------------------- ' UNION SELECT id, secret_token, NULL, NULL, NULL FROM polls_question --

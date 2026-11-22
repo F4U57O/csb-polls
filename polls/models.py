@@ -3,6 +3,7 @@ from django.db import models
 from django.utils import timezone
 from django.conf import settings
 from django.contrib.auth.hashers import make_password
+import secrets
 
 
 class Question(models.Model):
@@ -21,8 +22,9 @@ class Question(models.Model):
     
     def save(self, *args, **kwargs):
         
-        #if self.secret_token:            # Cryptographic Failure FIX
-        #    self.secret_token = make_password(self.secret_token)   # FIX
+        #if not self.secret_token:            # Cryptographic Failure FIX
+        #    self.secret_token = secrets.token_urlsafe(24) # FIX
+        #self.secret_token = make_password(self.secret_token)   # FIX
         
         super().save(*args, **kwargs)
 
