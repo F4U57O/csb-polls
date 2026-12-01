@@ -1,6 +1,8 @@
 # FLAW 2: Cryptographic failures (fixed)
 
 Exact source link pinpointing flaw 2:
+https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/views.py#L53-L65
+https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/models.py#L29-L55
 
 Now the app uses random.choices() to generate the weak version of the secret tokens, and you no longer input them manually in the form instead, tokens are automatically generated in both the flawed and fixed versions.
 
