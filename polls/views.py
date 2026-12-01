@@ -5,7 +5,7 @@ from django.views import generic
 from django.utils import timezone
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
-from .models import Choice, Question
+from .models import Choice, Question, is_already_hashed
 from django.http import HttpResponse
 from django.utils.html import escape
 from django.contrib.auth.models import User
@@ -49,6 +49,22 @@ def vote(request, question_id):
     if login_status != 'true': # <-- Comment this out
         return HttpResponse("Error: Only users that are logged in can vote!") # <-- Comment this out
     # ---------------------------------------
+
+    # --------------------------------------- # Cryptograhic Failure
+
+    submitted_token = request.POST.get("secret_token", "")
+
+    if not submitted_token: # Cryptograhic Failure FLAW
+        submitted_token = question.secret_token # Cryptograhic Failure FLAW
+    valid_token = submitted_token == question.secret_token # Cryptograhic Failure FLAW
+    if not valid_token: # Cryptograhic Failure FLAW
+        return HttpResponse("Error: Invalid token!", status=403) # Cryptograhic Failure FLAW
+
+    # if not is_already_hashed(question.secret_token): # Cryptographic Failure FIX
+        # return HttpResponse("Warning: Unsecure token! Voting blocked!", status=403) # Cryptographic Failure FIX
+    # --------------------------------------- # Cryptograhic Failure            
+
+
     try:
         selected_choice = question.choice_set.get(pk=request.POST['choice'])
     except (KeyError, Choice.DoesNotExist):
