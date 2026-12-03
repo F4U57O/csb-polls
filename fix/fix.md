@@ -4,13 +4,19 @@ Exact source link pinpointing flaw 2:
 https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/views.py#L53-L65
 https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/models.py#L29-L55
 
-Now the app uses random.choices() to generate the weak version of the secret tokens, and you no longer input them manually in the form instead, tokens are automatically generated in both the flawed and fixed versions.
+When adding a new question, you must enter a required secret token. Remember it. Voting requires a valid token.
 
-The secret tokens now stay unchanged even when a question is updated. (As shown in flaw-2-after-1, after-3, and after-4.png, the token does not change.)
+In the flawed version (FLAW):
 
-Flaw-2-after-2.png shows voting with a properly hashed token. For demonstration purposes, if a question was created while flawed (unhashed token), voting is blocked in the fixed version so the app checks whether the token is already hashed.
+- The token is stored in plain text in the database and checked with a direct string comparison.
 
-The flawed version allows voting on polls with its weak token check, where the fixed version enforces hashed tokens (secrets + make_password / check_password) and blocks unhashed tokens.
+- Anyone with database/admin access can read the plain-text token, and if a question was previously hashed in FIX mode and you switch back to FLAW mode, even pasting the stored hash string passes the direct equality check.
+
+In the fixed version (FIX):
+
+- The token is hashed before saving and verified using check_password().
+
+- If a question was created without hashing (in FLAW mode), voting is blocked in FIX mode even if you enter the right token.
 
 Instructions for testing the fix:
 

@@ -28,18 +28,11 @@ class Question(models.Model):
 
     # ------------------------------------ Cryptographic Failure FLAW
 
-    secret_token = models.CharField(max_length=255, blank= True, null=True, verbose_name="Secret token")
+    secret_token = models.CharField(max_length=255, blank= False, null=False, verbose_name="Secret token")
     
     def save(self, *args, **kwargs):
-        if not self.secret_token:  # Cryptographic Failure FLAW
-            self.secret_token = "".join(  # Cryptographic Failure FLAW
-               random.choices("abcdefghijklmopqrstuvxyz0123456789", k=8))  # Cryptographic Failure FLAW
-
-        # if not self.secret_token:    # Cryptographic Failure FIX
-            # raw_token = secrets.token_urlsafe(24)    # Cryptographic Failure FIX
-            # self.secret_token = make_password(raw_token)    # Cryptographic Failure FIX
-        # elif not is_already_hashed(self.secret_token):     # Cryptographic Failure FIX
-            # self.secret_token = make_password(self.secret_token)    # Cryptographic Failure FIX
+        # if self.secret_token and not is_already_hashed(self.secret_token): # Cryptographic FIX
+        #    self.secret_token = make_password(self.secret_token) # Cryptographic FIX
         super().save(*args, **kwargs)
 
     def check_secret_token(self, raw_token: str):
@@ -49,7 +42,7 @@ class Question(models.Model):
         return raw_token == self.secret_token # Cryptographic Failure FLAW
 
         # if not is_already_hashed(self.secret_token):    # Cryptographic Failure FIX
-            # return False    # Cryptographic Failure FIX
+        #   return False    # Cryptographic Failure FIX
         # return check_password(raw_token, self.secret_token) # Cryptographic Failure FIX
 
     # ------------------------------------ # Cryptographic Failure

@@ -54,14 +54,13 @@ def vote(request, question_id):
 
     submitted_token = request.POST.get("secret_token", "")
 
-    if not submitted_token: # Cryptograhic Failure FLAW
-        submitted_token = question.secret_token # Cryptograhic Failure FLAW
-    valid_token = submitted_token == question.secret_token # Cryptograhic Failure FLAW
-    if not valid_token: # Cryptograhic Failure FLAW
-        return HttpResponse("Error: Invalid token!", status=403) # Cryptograhic Failure FLAW
+    if not question.check_secret_token(submitted_token): # Cryptographic FLAW
+      return HttpResponse("Error: Invalid token!", status=403) #Cryptographic FLAW
 
-    # if not is_already_hashed(question.secret_token): # Cryptographic Failure FIX
-        # return HttpResponse("Warning: Unsecure token! Voting blocked!", status=403) # Cryptographic Failure FIX
+    #if not is_already_hashed(question.secret_token): # Cryptographic Failure FIX
+    #   return HttpResponse("Warning: Unsecure token! Voting blocked!", status=403) # Cryptographic Failure FIX
+    #if not question.check_secret_token(submitted_token): # Cryptographic Failure FIX
+    #   return HttpResponse("Error: Invalid token!", status=403) # Cryptographic Failure FIX
     # --------------------------------------- # Cryptograhic Failure            
 
 
