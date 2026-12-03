@@ -1,8 +1,8 @@
 # FLAW 2: Cryptographic failures (fixed)
 
 Exact source link pinpointing flaw 2:
-https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/views.py#L53-L65
-https://github.com/F4U57O/csb-polls/blob/11051184b8d0fec17653345c842f8b900d38df26/polls/models.py#L29-L55
+https://github.com/F4U57O/csb-polls/blob/4acec2293f56f443dfdfa9224482fe3b49f7ed12/polls/views.py#L53-L64
+https://github.com/F4U57O/csb-polls/blob/4acec2293f56f443dfdfa9224482fe3b49f7ed12/polls/models.py#L29-L48
 
 When adding a new question, you must enter a required secret token. Remember it. Voting requires a valid token.
 
